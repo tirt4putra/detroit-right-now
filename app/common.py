@@ -77,6 +77,8 @@ def claude_json(system: str, prompt: str, schema: dict, *, max_tokens: int = 800
         tool_choice={"type": "auto"},
         messages=[{"role": "user", "content": prompt}],
     )
+    if resp.stop_reason != "tool_use":
+        print(f"  claude_json: stop_reason={resp.stop_reason}, output_tokens={resp.usage.output_tokens}")
     for block in resp.content:
         if block.type == "tool_use":
             return block.input

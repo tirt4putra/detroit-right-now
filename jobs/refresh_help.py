@@ -15,10 +15,15 @@ from app.tavily_tools import gather
 
 QUERIES = [
     {"query": "City of Detroit warming centers open locations hours", "time_range": "month"},
+    {"query": "Detroit warming centers open tonight", "time_range": "week"},
     {"query": "Detroit warming centers activated", "include_domains": ["detroitmi.gov"]},
     {"query": "Detroit emergency shelter intake phone number CAM coordinated assessment"},
     {"query": "211 United Way Southeastern Michigan Detroit help line"},
     {"query": "Detroit free menstrual period products library recreation center"},
+    {"query": "Detroit Public Library free menstrual products pads tampons"},
+    {"query": "Detroit free tampons pads distribution", "time_range": "year"},
+    {"query": "Michigan Detroit period poverty program free period supplies locations"},
+    {"query": "988 Suicide and Crisis Lifeline Michigan Detroit Wayne County crisis line"},
     {"query": "Detroit Public Library branch hours locations", "include_domains": ["detroitpubliclibrary.org"]},
     {"query": "Detroit free meals food pantry open today", "time_range": "month"},
 ]
@@ -78,17 +83,31 @@ SYSTEM = (
     "You turn web pages about Detroit public services into clean structured records. "
     "Only use facts that appear in the SOURCES. Never invent a phone number, address or hours. "
     "Copy phone numbers exactly. Each record's source_url must be the SOURCE it came from. "
-    "Skip anything outside the City of Detroit area, and skip pages that are clearly out of date "
-    "(for example a warming center list from a previous winter). Include national lines (988, 211) only "
+    "Skip anything outside the City of Detroit area. Seasonal activations (warming centers, respite "
+    "locations, stand-by shelters) count only if the page is from the current cold season; skip ones from a "
+    "previous winter. Permanent services (year-round shelters, libraries, period-product programs, food "
+    "pantries) from a page published in the last two years are fine: include them with temporary=false "
+    "and capacity_note 'call first'. A free period product program counts only if it names a Detroit "
+    "location or a way to get products in Detroit. Include national lines (988, 211) only "
     "if a source mentions them. Do not include 911; the app adds it."
 )
 
 
 def main() -> None:
     print("Searching…")
-    corpus, urls = gather(QUERIES, max_urls=14)
+    # --reuse: re-run the Claude step on the last Tavily pull (no credits spent).
+    cache = Path(__file__).resolve().parent.parent / "data" / ".cache" / "help_corpus.json"
+    if "--reuse" in sys.argv and cache.exists():
+        import json
+        corpus, urls = json.loads(cache.read_text())
+        print("  reusing cached Tavily pull")
+    else:
+        import json
+        corpus, urls = gather(QUERIES, max_urls=18)
+        cache.parent.mkdir(exist_ok=True)
+        cache.write_text(json.dumps([corpus, urls]))
     print("Asking Claude to structure the results…")
-    result = claude_json(SYSTEM, f"Today is {now():%A %Y-%m-%d}.\n\nSOURCES:\n{corpus}", SCHEMA)
+    result = claude_json(SYSTEM, f"Today is {now():%A %Y-%m-%d}.\n\nSOURCES:\n{corpus}", SCHEMA, max_tokens=16000)
 
     checked = now().isoformat(timespec="minutes")
     resources = []

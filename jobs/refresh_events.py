@@ -79,9 +79,19 @@ SYSTEM = (
 
 def main() -> None:
     print("Searching…")
-    corpus, urls = gather(QUERIES, max_urls=12)
+    # --reuse: re-run the Claude step on the last Tavily pull (no credits spent).
+    cache = Path(__file__).resolve().parent.parent / "data" / ".cache" / "events_corpus.json"
+    if "--reuse" in sys.argv and cache.exists():
+        import json
+        corpus, urls = json.loads(cache.read_text())
+        print("  reusing cached Tavily pull")
+    else:
+        import json
+        corpus, urls = gather(QUERIES, max_urls=12)
+        cache.parent.mkdir(exist_ok=True)
+        cache.write_text(json.dumps([corpus, urls]))
     print("Asking Claude to find events and likely amenities…")
-    result = claude_json(SYSTEM, f"Today is {now():%A %Y-%m-%d}.\n\nSOURCES:\n{corpus}", SCHEMA)
+    result = claude_json(SYSTEM, f"Today is {now():%A %Y-%m-%d}.\n\nSOURCES:\n{corpus}", SCHEMA, max_tokens=16000)
 
     checked = now().isoformat(timespec="minutes")
     events = []

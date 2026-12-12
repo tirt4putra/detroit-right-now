@@ -141,6 +141,8 @@ def help_panel(lat=None, lon=None) -> dict:
     hotlines = [{"name": "Emergency", "phone": "911", "what": "Danger, medical emergency, or exposure to cold.",
                  "source_url": None}] + s.help.get("hotlines", [])
     resources = [c for c in query("warm", lat=lat, lon=lon, limit=50) if c["status"] in ("open", "unknown", "today") and not c.get("confidential")]
+    # Places you can call come first (Tavily-checked shelter lines have phones; many OSM pins don't).
+    resources.sort(key=lambda c: (not c.get("phone"), c["distance_mi"] if c["distance_mi"] is not None else 999))
     resources += [c for c in all_cards() if c.get("confidential")]
     return {"hotlines": hotlines, "resources": resources[:12], "last_verified": s.help.get("last_verified")}
 
