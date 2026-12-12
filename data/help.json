@@ -1,0 +1,954 @@
+{
+  "last_verified": "2026-12-12T14:40-05:00",
+  "sources": [
+    "https://detroitmi.gov/news/warming-centers-now-open-detroit-provide-respite-cold-weather-those-experiencing-homelessness",
+    "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+    "https://unitedwaysem.org/resources/contact-2-1-1",
+    "https://unitedwaysem.org/get-help/contact-2-1-1-email",
+    "https://unitedwaysem.org?p=2168",
+    "https://detroitmi.gov/events/additional-warming-centers-available-city-detroit-offers-respite-locations-and-warming-centers-keep",
+    "https://detroitmi.gov/news/city-detroit-offers-respite-locations-and-warming-centers-help-residents-escape-cold-0",
+    "https://www.unitedway.org/united-we-prepare/program/michigan/united-way-for-southeastern-michigan",
+    "https://julieslist.homestead.com/EmergencyHousing.html",
+    "https://www.freep.com/story/news/local/michigan/detroit/2024/01/27/homeless-shelter-access-detroit-what-to-know/72356912007",
+    "https://www.markolaw.com/resource/coalition-on-temporary-shelter",
+    "https://commongroundhelps.org/wp-content/uploads/2026/02/Shelter-List-1.2025.pdf",
+    "https://detroitmi.gov/news/city-detroit-activates-warming-centers-and-respite-locations-protect-residents-during-extreme-cold",
+    "https://www.bridgedetroit.com/detroits-homeless-hotline-is-changing-how-people-can-access-shelter"
+  ],
+  "hotlines": [
+    {
+      "name": "CAM Detroit (Coordinated Assessment Model) shelter line",
+      "phone": "(313) 305-0311",
+      "what": "Call for shelter or warming center placement for individuals, families and youth.",
+      "hours_text": "9 a.m. - 6 p.m. Mon, Tue, Thu, Fri; 11 a.m. - 5 p.m. Wed",
+      "source_url": "https://detroitmi.gov/news/warming-centers-now-open-detroit-provide-respite-cold-weather-those-experiencing-homelessness",
+      "last_verified": "2026-12-12T14:40-05:00"
+    },
+    {
+      "name": "211 Helpline (United Way for Southeastern Michigan)",
+      "phone": "211",
+      "what": "Referrals for food, housing, financial and utility assistance. If 211 won't dial, call 1-800-552-1183.",
+      "hours_text": "24 hours a day, every day",
+      "source_url": "https://unitedwaysem.org/resources/contact-2-1-1",
+      "last_verified": "2026-12-12T14:40-05:00"
+    },
+    {
+      "name": "Detroit Housing Resource HelpLine",
+      "phone": "866-313-2520",
+      "what": "Shelter help, including the overnight stand-by shelter during extreme cold. Same number on weekends and holidays.",
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-and-respite-locations-protect-residents-during-extreme-cold",
+      "last_verified": "2026-12-12T14:40-05:00"
+    }
+  ],
+  "resources": [
+    {
+      "name": "Detroit Rescue Mission Ministries overnight stand-by shelter",
+      "category": "warm",
+      "kind": "Stand-by emergency shelter",
+      "address": "13130 Woodward Avenue",
+      "free": "unknown",
+      "phone": "866-313-2520",
+      "hours": null,
+      "hours_text": "",
+      "capacity_note": "Overnight stand-by location activated during extreme cold; call HelpLine first",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-and-respite-locations-protect-residents-during-extreme-cold",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3625743,
+      "lon": -83.0680956
+    },
+    {
+      "name": "Joseph Walker Williams Recreation Center",
+      "category": "warm",
+      "kind": "Respite location (recreation center)",
+      "address": "8431 Rosa Parks",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fr": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sa": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ]
+      },
+      "hours_text": "Monday-Friday from 8 a.m. to 8 p.m., Saturday from 9 a.m. to 5 p.m.",
+      "capacity_note": "Open as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3706734,
+      "lon": -83.0971643
+    },
+    {
+      "name": "Kemeny Recreation Center",
+      "category": "warm",
+      "kind": "Respite location (recreation center)",
+      "address": "2260 S. Fort",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "we": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "th": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fr": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sa": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ]
+      },
+      "hours_text": "Monday-Friday from 8 a.m. \u2013 9 p.m., Saturday from 9 a.m. \u2013 5 p.m.",
+      "capacity_note": "Open as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.2735847,
+      "lon": -83.157191
+    },
+    {
+      "name": "Lasky Recreation Center",
+      "category": "warm",
+      "kind": "Respite location (recreation center)",
+      "address": "13200 Fenelon",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ],
+        "tu": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ],
+        "we": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ],
+        "th": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ],
+        "fr": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ]
+      },
+      "hours_text": "Monday-Friday from 1\u2013 9 p.m., Closed Saturday",
+      "capacity_note": "Open as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4140301,
+      "lon": -83.052565
+    },
+    {
+      "name": "Northwest Activities Center",
+      "category": "warm",
+      "kind": "Respite location (recreation center)",
+      "address": "18100 Meyers",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "we": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "th": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fr": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sa": [
+          [
+            "09:00",
+            "17:30"
+          ]
+        ]
+      },
+      "hours_text": "Monday-Friday from 8 a.m. \u2013 9 p.m., Saturday from 9 a.m. \u2013 5:30 p.m.",
+      "capacity_note": "Open as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4229901,
+      "lon": -83.169002
+    },
+    {
+      "name": "Patton Recreation Center",
+      "category": "warm",
+      "kind": "Respite location (recreation center)",
+      "address": "2301 Woodmere",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "we": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "th": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fr": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sa": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ]
+      },
+      "hours_text": "Monday-Friday, from 8 a.m. \u2013 9 p.m., Saturday from 9 a.m. \u2013 5 p.m.",
+      "capacity_note": "Open as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3089281,
+      "lon": -83.137116
+    },
+    {
+      "name": "Campbell Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "8733 W. Vernor Hwy.",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3090038,
+      "lon": -83.1329628
+    },
+    {
+      "name": "Chandler Park Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "12800 Harper",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4014906,
+      "lon": -82.9750797
+    },
+    {
+      "name": "Chaney Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "16101 Grand River Ave.",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.395334,
+      "lon": -83.205235
+    },
+    {
+      "name": "Chase Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "17731 W. 7 Mile Rd.",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4299783,
+      "lon": -83.2175352
+    },
+    {
+      "name": "Conely Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "4600 Martin",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3319454,
+      "lon": -83.1272239
+    },
+    {
+      "name": "Duffield Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "2507 W. Grand Blvd.",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3632332,
+      "lon": -83.093305
+    },
+    {
+      "name": "Edison Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "18400 Joy Road",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat. from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.357873,
+      "lon": -83.220272
+    },
+    {
+      "name": "Elmwood Park Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "550 Chene",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3400428,
+      "lon": -83.0234331
+    },
+    {
+      "name": "Franklin Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "13651 E. McNichols",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4269496,
+      "lon": -82.9843178
+    },
+    {
+      "name": "Hubbard Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "12929 W. McNichols",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4163978,
+      "lon": -83.1728246
+    },
+    {
+      "name": "Jefferson Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "12350 E. Outer Drive",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4040659,
+      "lon": -82.937247
+    },
+    {
+      "name": "Knapp Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "13330 Conant",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "we": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "tu": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "th": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon., Wed. & Sat. from 10 a.m. - 6 p.m.; Tues. & Thurs. from noon - 8 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4146757,
+      "lon": -83.0602928
+    },
+    {
+      "name": "Lincoln Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "1221 E. Seven Mile Road",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.4291695,
+      "lon": -83.2675874
+    },
+    {
+      "name": "Parkman Branch Library",
+      "category": "library",
+      "kind": "Library",
+      "address": "1766 Oakman Blvd.",
+      "free": "unknown",
+      "hours": {
+        "mo": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "we": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ],
+        "tu": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "th": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "sa": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ]
+      },
+      "hours_text": "Mon. & Wed. from noon - 8 p.m.; Tues., Thurs. & Sat from 10 a.m. - 6 p.m.",
+      "capacity_note": "Listed as a respite location during cold-weather activation",
+      "temporary": true,
+      "source_url": "https://detroitmi.gov/news/city-detroit-activates-warming-centers-respite-locations-and-stand-emergency-shelter-response",
+      "last_verified": "2026-12-12T14:40-05:00",
+      "lat": 42.3963324,
+      "lon": -83.1268673
+    }
+  ]
+}

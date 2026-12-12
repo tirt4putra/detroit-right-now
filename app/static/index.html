@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detroit Right Now</title>
+<link rel="stylesheet" href="/static/leaflet/leaflet.css">
+<script src="/static/leaflet/leaflet.js"></script>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc; --accent:#0b6e4f;
+          --open:#13804b; --closed:#b42318; --unknown:#8a8a8f; --sos:#c2185b; --me:#0b6e4f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+              font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .app { max-width:520px; margin:0 auto; height:100%; display:flex; flex-direction:column; background:var(--bg); }
+  header { display:flex; align-items:center; gap:8px; padding:12px 14px; border-bottom:1px solid var(--line); background:#fff; }
+  header h1 { font-size:17px; margin:0; flex:1; }
+  header .loc { font-size:12px; color:var(--muted); cursor:pointer; text-decoration:underline dotted; }
+  .sos { background:var(--sos); color:#fff; border:0; border-radius:20px; padding:7px 12px; font-weight:700; cursor:pointer; }
+  #log { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:92%; padding:9px 12px; border-radius:16px; white-space:normal; word-wrap:break-word; }
+  .bot { background:#fff; border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:4px; }
+  .me  { background:var(--me); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:18px; padding:6px 11px; cursor:pointer; font-size:14px; }
+  .chip:hover { border-color:var(--accent); }
+  .chip.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .wide { align-self:stretch; max-width:100%; }
+  .minimap { height:170px; border-radius:12px; margin:8px 0; border:1px solid var(--line); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px; }
+  .card.likely { border-style:dashed; border-width:2px; border-color:#c9a227; }
+  .card.stale { opacity:.55; }
+  .card .top { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  .card .dist { color:var(--muted); font-weight:400; white-space:nowrap; }
+  .card .kind { color:var(--muted); font-size:13px; }
+  .badges { display:flex; flex-wrap:wrap; gap:5px; margin:5px 0; }
+  .b { font-size:12px; padding:2px 7px; border-radius:10px; background:#eee; }
+  .b.open,.b.today { background:#e3f4ea; color:var(--open); } .b.closed { background:#fde8e6; color:var(--closed); }
+  .b.unknown,.b.upcoming { background:#eee; color:#555; } .b.free { background:#e6f0ff; color:#1849a9; }
+  .b.paid { background:#fff3e0; color:#9a5b00; } .b.likely { background:#fff7d6; color:#7a5d00; }
+  .card .row { font-size:13px; color:#333; margin-top:2px; }
+  .actions { display:flex; gap:6px; margin-top:8px; }
+  .actions a { flex:1; text-align:center; text-decoration:none; color:var(--accent); border:1px solid var(--line);
+               border-radius:8px; padding:6px 0; font-size:13px; }
+  .checked { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  footer { padding:10px; border-top:1px solid var(--line); background:#fff; display:flex; gap:8px; }
+  footer input { flex:1; padding:11px 13px; border:1px solid var(--line); border-radius:22px; font-size:15px; }
+  footer button { border:0; background:var(--accent); color:#fff; border-radius:22px; padding:0 16px; font-size:16px; cursor:pointer; }
+  .typing { color:var(--muted); font-style:italic; }
+  #sosPanel { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:2000; }
+  #sosPanel .sheet { background:#fff; width:100%; max-width:520px; max-height:85%; overflow-y:auto; border-radius:18px 18px 0 0; padding:16px; }
+  .hot { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .hot a.call { background:var(--sos); color:#fff; text-decoration:none; padding:8px 12px; border-radius:18px; font-weight:600; white-space:nowrap; }
+  .small { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Detroit Right Now</h1>
+    <span class="loc" id="locLabel" title="Change location">📍 Downtown</span>
+    <button class="sos" id="sosBtn" aria-label="Get help now">🆘 Help</button>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <footer>
+    <input id="q" placeholder="Ask anything, e.g. I'm cold and need somewhere to sleep" autocomplete="off">
+    <button id="send" aria-label="Send">➤</button>
+  </footer>
+</div>
+
+<div id="sosPanel" role="dialog" aria-label="Get help now">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0;font-size:18px">Get help now</h2>
+      <button class="chip" id="sosClose">Close</button>
+    </div>
+    <div id="sosBody" class="small">Loading…</div>
+  </div>
+</div>
+
+<script>
+const CHIPS = [
+  ["restroom","🚻 Toilet","Free toilet near me"], ["water","💧 Water","Drinking water near me"],
+  ["warm","🔥 Warm/Sleep","Somewhere warm or to sleep"], ["period","🩸 Period","Free period products"],
+  ["ev","⚡ Charge","EV charging near me"], ["library","📚 Library/Rec","Library or rec center near me"],
+  ["events","🎪 Events","What's happening this week?"],
+];
+const ICON = {restroom:"🚻",water:"💧",warm:"🔥",period:"🩸",ev:"⚡",library:"📚",events:"🎪",food:"🍲"};
+const state = { lat:42.3316, lon:-83.0466, place:"Downtown", freeOnly:false, history:[], lastCat:null, lastLimit:5 };
+const log = document.getElementById("log");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function bubble(cls, html) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+function ago(iso) {
+  if (!iso) return "";
+  const h = (Date.now() - new Date(iso).getTime()) / 36e5;
+  return h < 1 ? "under an hour ago" : h < 48 ? `${Math.round(h)}h ago` : `${Math.round(h/24)} days ago`;
+}
+function statusBadge(c) {
+  const t = {open:"Open now", closed:"Closed now", unknown:c.category==="warm"?"Hours unknown, call":"Hours unknown",
+             today:"Today", upcoming:"Upcoming"}[c.status] || c.status;
+  return `<span class="b ${c.status}">${t}</span>`;
+}
+function card(c) {
+  const free = c.free === "free" ? `<span class="b free">Free</span>` : c.free === "paid" ? `<span class="b paid">Paid</span>` : `<span class="b">Free? unknown</span>`;
+  const likely = c.likely ? `<span class="b likely">Likely, not confirmed</span>` : "";
+  const dist = c.distance_mi != null ? `${c.distance_mi} mi` : "";
+  const go = c.lat != null ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">🧭 Go</a>` : "";
+  const call = c.phone ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g,""))}">📞 Call</a>` : "";
+  const src = c.source_url ? `<a target="_blank" rel="noopener" href="${esc(c.source_url)}">Source ↗</a>` : "";
+  const checked = c.last_verified ? `✅ checked ${ago(c.last_verified)} via ${esc(c.source)}` : `From ${esc(c.source || "open data")}`;
+  const amen = (c.amenities || []).filter(a => a.confidence !== "low").map(a => `${a.stated_in_source ? "" : "likely "}${a.type.replace("_"," ")}`).join(", ");
+  return `<div class="card ${c.likely ? "likely" : ""} ${c.stale ? "stale" : ""}">
+    <div class="top"><span>${ICON[c.category] || "📍"} ${esc(c.name)}</span><span class="dist">${dist}</span></div>
+    <div class="kind">${esc(c.kind)}</div>
+    <div class="badges">${statusBadge(c)}${free}${likely}${c.stale ? `<span class="b">Info may be out of date</span>` : ""}</div>
+    ${c.address ? `<div class="row">📍 ${esc(c.address)}</div>` : ""}
+    ${c.hours_text ? `<div class="row">🕒 ${esc(c.hours_text)}</div>` : ""}
+    ${c.capacity_note ? `<div class="row"><b>${esc(c.capacity_note)}</b></div>` : ""}
+    ${c.note ? `<div class="row">${esc(c.note)}</div>` : ""}
+    ${amen ? `<div class="row">Amenities: ${esc(amen)}</div>` : ""}
+    <div class="actions">${call}${go}${src}</div>
+    <div class="checked">${checked}</div>
+  </div>`;
+}
+function minimap(el, cards) {
+  const pts = cards.filter(c => c.lat != null);
+  const m = L.map(el, { zoomControl:false, attributionControl:true, scrollWheelZoom:false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, attribution:"© OpenStreetMap" }).addTo(m);
+  const me = L.circleMarker([state.lat, state.lon], { radius:6, color:"#fff", weight:2, fillColor:"#1a73e8", fillOpacity:1 }).addTo(m).bindTooltip("You");
+  const bounds = [[state.lat, state.lon]];
+  pts.forEach((c, i) => {
+    const mk = L.circleMarker([c.lat, c.lon], { radius:9, color:c.likely ? "#c9a227" : "#0b6e4f", weight:2,
+      dashArray:c.likely ? "4 3" : null, fillColor:c.likely ? "#fff7d6" : "#0b6e4f", fillOpacity:c.likely ? .7 : .85 }).addTo(m);
+    mk.bindTooltip(`${i+1}. ${c.name}`); bounds.push([c.lat, c.lon]);
+  });
+  m.fitBounds(bounds, { padding:[22,22], maxZoom:15 });
+}
+function renderResults(intro, cards, followups = true) {
+  const d = bubble("bot wide", `<div style="white-space:pre-wrap">${esc(intro)}</div>`);
+  if (cards.length) {
+    const mm = document.createElement("div"); mm.className = "minimap"; d.appendChild(mm);
+    setTimeout(() => minimap(mm, cards), 0);
+    d.insertAdjacentHTML("beforeend", cards.map(card).join(""));
+  }
+  if (followups) {
+    const ch = document.createElement("div"); ch.className = "chips";
+    ch.innerHTML = `<button class="chip ${state.freeOnly ? "on" : ""}" data-act="free">Free only ${state.freeOnly ? "✓" : ""}</button>`
+      + (state.lastCat ? `<button class="chip" data-act="more">Show more</button>` : "")
+      + `<button class="chip" data-act="menu">Something else</button>`;
+    d.appendChild(ch);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+function menu(text = "What do you need?") {
+  const d = bubble("bot", esc(text));
+  const ch = document.createElement("div"); ch.className = "chips";
+  ch.innerHTML = CHIPS.map(([id, label]) => `<button class="chip" data-cat="${id}">${label}</button>`).join("");
+  d.appendChild(ch); log.scrollTop = log.scrollHeight;
+}
+async function runChip(cat, limit = 5) {
+  state.lastCat = cat; state.lastLimit = limit;
+  const p = new URLSearchParams({ cat, lat:state.lat, lon:state.lon, free_only:state.freeOnly, limit });
+  const r = await fetch(`/api/places?${p}`).then(r => r.json());
+  const cards = r.cards || [];
+  const open = cards.filter(c => c.status === "open" || c.status === "today").length;
+  const label = CHIPS.find(c => c[0] === cat)?.[1] || cat;
+  const intro = !cards.length ? `I don't have any ${label} places ${state.freeOnly ? "marked free " : ""}near ${state.place} yet. Try asking in the box below. I'll search the web.`
+    : `${cards.length} nearest to ${state.place}${state.freeOnly ? ", free only" : ""}. ${open ? `${open} open now.` : "Check hours before you go."}`;
+  renderResults(intro, cards);
+}
+async function ask(text) {
+  bubble("me", esc(text)); state.lastCat = null;
+  const t = bubble("bot typing", "Looking that up…");
+  try {
+    const r = await fetch("/api/chat", { method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ message:text, lat:state.lat, lon:state.lon, free_only:state.freeOnly, history:state.history }) });
+    const data = await r.json(); t.remove();
+    if (!r.ok) throw new Error(data.detail || "error");
+    state.history.push({ role:"user", content:text }, { role:"assistant", content:data.text });
+    renderResults(data.text, data.cards || []);
+  } catch (e) { t.remove(); bubble("bot", "Sorry, something went wrong. Try a button, or tap 🆘 Help for phone numbers."); }
+}
+log.addEventListener("click", e => {
+  const b = e.target.closest("button.chip"); if (!b) return;
+  if (b.dataset.cat) { const c = CHIPS.find(x => x[0] === b.dataset.cat); bubble("me", esc(c[2])); runChip(c[0]); }
+  else if (b.dataset.act === "free") { state.freeOnly = !state.freeOnly; bubble("me", state.freeOnly ? "Free only" : "Show paid too"); state.lastCat ? runChip(state.lastCat) : menu(state.freeOnly ? "OK, free places only. What do you need?" : "OK, showing paid places too."); }
+  else if (b.dataset.act === "more") runChip(state.lastCat, state.lastLimit + 5);
+  else if (b.dataset.act === "menu") menu();
+});
+const q = document.getElementById("q");
+const submit = () => { const v = q.value.trim(); if (v) { q.value = ""; ask(v); } };
+document.getElementById("send").onclick = submit;
+q.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+
+// Location: GPS, or a typed neighborhood/intersection.
+const locLabel = document.getElementById("locLabel");
+function setLoc(lat, lon, place) { state.lat = lat; state.lon = lon; state.place = place; locLabel.textContent = "📍 " + place; }
+locLabel.onclick = async () => {
+  const v = prompt("Where are you? (neighborhood or intersection, e.g. 'Woodward & Mack')");
+  if (!v) return;
+  const r = await fetch(`/api/geocode?q=${encodeURIComponent(v)}`);
+  if (r.ok) { const g = await r.json(); setLoc(g.lat, g.lon, v); bubble("bot", `Got it, searching near ${esc(v)}.`); }
+  else bubble("bot", "I couldn't find that place. Try a nearby intersection.");
+};
+if (navigator.geolocation) navigator.geolocation.getCurrentPosition(
+  p => setLoc(p.coords.latitude, p.coords.longitude, "you"), () => {}, { timeout:5000 });
+
+// 🆘 skips the chat.
+const sos = document.getElementById("sosPanel");
+document.getElementById("sosClose").onclick = () => sos.style.display = "none";
+sos.onclick = e => { if (e.target === sos) sos.style.display = "none"; };
+document.getElementById("sosBtn").onclick = async () => {
+  sos.style.display = "flex";
+  const body = document.getElementById("sosBody");
+  const r = await fetch(`/api/help?lat=${state.lat}&lon=${state.lon}`).then(r => r.json());
+  body.innerHTML = `<div style="margin:8px 0 4px;font-weight:600;color:#1d1d1f">Call</div>` +
+    r.hotlines.map(h => `<div class="hot"><div><b>${esc(h.name)}</b><div class="small">${esc(h.what || "")}${h.hours_text ? " · " + esc(h.hours_text) : ""}${h.source_url ? ` · <a href="${esc(h.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</div></div>
+      <a class="call" href="tel:${esc(h.phone.replace(/[^\d+]/g,""))}">📞 ${esc(h.phone)}</a></div>`).join("") +
+    `<div style="margin:14px 0 0;font-weight:600;color:#1d1d1f">Warm places & shelters</div>` +
+    (r.resources.length ? r.resources.map(card).join("") : `<p>No places listed right now. Call a number above.</p>`) +
+    `<p class="small">${r.last_verified ? `Checked ${ago(r.last_verified)} via Tavily. ` : ""}Beds are never guaranteed. Call first.</p>`;
+};
+
+menu("Hi! What do you need? Tap a button or type below.");
+</script>
+</body>
+</html>
