@@ -14,6 +14,16 @@ The city and the community already publish where these places are. The problem i
 - **🆘 Help** skips the chat: hotlines (pulled from official pages, not typed from memory) plus warm places and shelters that are open now.
 - **Events layer**: Tavily finds Detroit events (ice rinks, holiday markets, festivals); Claude estimates likely temporary amenities. These show as dashed **"Likely, not confirmed"** cards and pins.
 
+## Screenshots
+
+| Free toilet near me | Somewhere to sleep tonight | 🆘 Who to call |
+|---|---|---|
+| ![Toilet, free only](docs/screenshots/toilet.png) | ![Sleep tonight](docs/screenshots/sleep.png) | ![Help panel](docs/screenshots/sos.png) |
+
+| Start screen | Events this week | Likely, not confirmed |
+|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Events](docs/screenshots/events.png) | ![Likely amenity](docs/screenshots/likely.png) |
+
 ## How it uses Tavily
 
 | Layer | Tavily | Claude |
